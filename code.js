@@ -1,10 +1,12 @@
+// Github version
+
 let mcan = document.getElementById("mcan");
 let defaultCanvasSize = 500;
 mcan.width = defaultCanvasSize;
 mcan.height = defaultCanvasSize;
 let mctx = mcan.getContext("2d");
 let slidersDiv = document.getElementById("slidersdiv");
-let values = [4, 8/39, 3, 12/39, 2, 37/39, 0.01];
+let values = [4, 8/39, 3, 12/39, 2, 37/39, 0];
 for (let i=0; i<7; i++) {
     let input = document.createElement("input");
     input.type = "range";
@@ -79,4 +81,4 @@ function blueFunc(n){
     return exponentialZigzagPeaks(n, ...values.slice(4, 6))*255;
 }
 
-drawGradient1(mcan, mctx, [redFunc, greenFunc, blueFunc], .01);
+drawGradient1(mcan, mctx, [redFunc, greenFunc, blueFunc], values[6]);
